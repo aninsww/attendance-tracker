@@ -1,4 +1,4 @@
-function List() {
+function List({ records }) {
   return (
     <div className="records">
       <h2>Последние записи</h2>
@@ -14,26 +14,14 @@ function List() {
         </thead>
 
         <tbody>
-          <tr>
-            <td>18.11.2026</td>
-            <td>Опоздание</td>
-            <td>Транспорт</td>
-            <td>Ожидает</td>
-          </tr>
-
-          <tr>
-            <td>17.11.2026</td>
-            <td>Отпуск</td>
-            <td>Личные обстоятельства</td>
-            <td>Одобрено</td>
-          </tr>
-
-          <tr>
-            <td>16.11.2026</td>
-            <td>Прогул</td>
-            <td>Без причины</td>
-            <td>Отклонено</td>
-          </tr>
+          {records.map((record) => (
+            <tr key={record.id}>
+              <td>{record.date}</td>
+              <td>{record.type}</td>
+              <td>{record.reason}</td>
+              <td>{record.status}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
