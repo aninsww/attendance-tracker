@@ -14,6 +14,13 @@ function App() {
   function addRecord(record) {
     setRecords([...records, record]);
   }
+  function deleteRecord(id) {
+  const confirmDelete = window.confirm('Вы действительно хотите удалить запись?');
+
+  if (confirmDelete) {
+    setRecords(records.filter((record) => record.id !== id));
+  }
+}
   useEffect(() => {
     localStorage.setItem('records', JSON.stringify(records));
   }, [records]);
@@ -29,7 +36,7 @@ function App() {
           <p>Добро пожаловать в Attendance Tracker!</p>
 
           <Stats />
-          <List records={records}/>
+          <List records={records} onDelete={deleteRecord} />
           <Form onAdd={addRecord} />
         </main>
       </div>
