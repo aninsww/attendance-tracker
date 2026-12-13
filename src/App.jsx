@@ -36,6 +36,13 @@ function editRecord(id) {
   ));
   }
 }
+function updateStatus(id, newStatus) {
+  setRecords(records.map((record) =>
+    record.id === id
+      ? { ...record, status: newStatus }
+      : record
+  ));
+}
   useEffect(() => {
     localStorage.setItem('records', JSON.stringify(records));
   }, [records]);
@@ -46,13 +53,22 @@ function editRecord(id) {
       <div className='layout'>
         <Menu />
 
-        <main className='content'>
+        <main className='content' id="home">
           <h2>Главная</h2>
           <p>Добро пожаловать в Attendance Tracker!</p>
 
           <Stats />
-          <List records={records} onDelete={deleteRecord} onEdit={editRecord} />
+          <div id="records">
+         <List
+            records={records}
+            onDelete={deleteRecord}
+            onEdit={editRecord}
+            onStatusChange={updateStatus}
+          />
+          </div>
+          <div id="form">
           <Form onAdd={addRecord} />
+          </div>
         </main>
       </div>
     </div>

@@ -1,4 +1,4 @@
-function List({ records, onDelete, onEdit }) {
+function List({ records, onDelete, onEdit, onStatusChange }) {
   return (
     <div className="records">
       <h2>Последние записи</h2>
@@ -20,7 +20,16 @@ function List({ records, onDelete, onEdit }) {
               <td>{record.date}</td>
               <td>{record.type}</td>
               <td>{record.reason}</td>
-              <td>{record.status}</td>
+              <td>
+                <select
+                  value={record.status}
+                  onChange={(event) => onStatusChange(record.id, event.target.value)}
+                >
+                  <option value="Ожидает">Ожидает</option>
+                  <option value="Одобрено">Одобрено</option>
+                  <option value="Отклонено">Отклонено</option>
+                </select>
+              </td>
               <td>
                 <button onClick={() => onDelete(record.id)}>
                   Удалить

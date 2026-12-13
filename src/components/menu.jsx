@@ -4,11 +4,10 @@ function Menu() {
             <h2>Mеню</h2>
 
             <nav>
-                <a href="#">Главная</a>
-                <a href="#">Мои записи</a>
-                <a href="#">Добавить запись</a>
-                <a href="#">Все записи</a>
-                <a href="#">Настройки</a>
+                <a href="#home">Главная</a>
+                <a href="#records">Мои записи</a>
+                <a href="#form">Добавить запись</a>
+                <a href="#records">Все записи</a>
             </nav>
         </aside>
     );
