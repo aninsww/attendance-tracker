@@ -1,4 +1,4 @@
-function List({ records, onDelete }) {
+function List({ records, onDelete, onEdit }) {
   return (
     <div className="records">
       <h2>Последние записи</h2>
@@ -24,6 +24,9 @@ function List({ records, onDelete }) {
               <td>
                 <button onClick={() => onDelete(record.id)}>
                   Удалить
+                </button>
+                <button onClick={() => onEdit(record.id)}>
+                  Изменить
                 </button>
               </td>
             </tr>

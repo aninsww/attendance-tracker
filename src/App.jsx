@@ -21,6 +21,21 @@ function App() {
     setRecords(records.filter((record) => record.id !== id));
   }
 }
+function editRecord(id) {
+  const record = records.find((item) => item.id === id);
+
+  if (!record) return;
+
+  const newReason = prompt('Измените причину: ', record.reason);
+
+  if (newReason !== null && newReason.trim()) {
+    setRecords(records.map((item) =>
+      item.id === id
+    ? {...item, reason: newReason.trim() }
+    : item 
+  ));
+  }
+}
   useEffect(() => {
     localStorage.setItem('records', JSON.stringify(records));
   }, [records]);
@@ -36,7 +51,7 @@ function App() {
           <p>Добро пожаловать в Attendance Tracker!</p>
 
           <Stats />
-          <List records={records} onDelete={deleteRecord} />
+          <List records={records} onDelete={deleteRecord} onEdit={editRecord} />
           <Form onAdd={addRecord} />
         </main>
       </div>
